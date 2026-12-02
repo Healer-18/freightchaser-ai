@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreightChaser AI — Know if your shipment is in trouble, in seconds</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <span class="badge">SLAY HACKS 2026</span><span class="badge">AI · Business / Productivity</span><span class="badge">100% client-side — no sign-up, no API key</span>
+    <h1>FreightChaser AI <span>— know if your shipment is in trouble, in seconds.</span></h1>
+    <p>Small importers lose money when a forwarder goes quiet: demurrage, missed sales, dead stock. Paste any forwarder / supplier message and FreightChaser reads it like an experienced logistics operator — delay-risk score, plain-English reasons, and a ready-to-send follow-up in English + Chinese.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="grid">
+    <section class="card">
+      <h2>1 · Paste the message</h2>
+      <p class="muted">Paste a forwarder / supplier chat message or email (English, Chinese, or mixed). Nothing leaves your browser — analysis runs on your device.</p>
+      <label for="inputText">Forwarder / supplier message</label>
+      <textarea id="inputText" placeholder="e.g. Sorry, the container is held by customs for inspection in Los Angeles. Port congestion is serious…"></textarea>
+      <div class="row">
+        <div><label for="shipped">Shipped date</label><input id="shipped" type="date"></div>
+        <div><label for="promised">Promised date</label><input id="promised" type="date"></div>
+        <div><label for="lastUpdate">Last update</label><input id="lastUpdate" type="date"></div>
+      </div>
+      <button class="btn" id="analyzeBtn" type="button">Analyse risk →</button>
+      <button class="btn ghost" id="clearBtn" type="button">Clear</button>
+      <h3>Try a sample — one click</h3>
+      <div id="samples"></div>
+    </section>
+
+    <section class="card" id="resultCard">
+      <h2>2 · Risk verdict</h2>
+      <p class="muted" id="empty">Run an analysis (or tap a sample) and your verdict, reasons and follow-up messages will appear here.</p>
+      <div id="result" class="hidden">
+        <div class="score-wrap">
+          <div class="score" id="scoreCircle"><b>–</b><span>/ 100 RISK</span></div>
+          <div>
+            <div class="verdict" id="verdict">—</div>
+            <span class="pill low" id="verdictPill">—</span>
+          </div>
+        </div>
+        <h3>Why this score? (explainable AI — every point is shown)</h3>
+        <div id="factors"></div>
+        <h3>What we extracted</h3>
+        <dl class="kv" id="entities"></dl>
+        <h3>3 · Ready-to-send follow-up (EN + 中文)</h3>
+        <div id="messages"></div>
+        <h3>4 · What to do next</h3>
+        <ul class="check" id="checklist"></ul>
+        <button class="btn" id="exportBtn" type="button">Download report (.txt)</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Your analysis history (saved in this browser only)</h2>
+    <div id="history"></div>
+  </section>
+
+  <section class="card">
+    <h2>How the AI works — and what it is not</h2>
+    <p><b>What it does:</b> on-device NLP — keyword / pattern extraction (customs, congestion, silence, demurrage, vessel disruption… in English and Chinese), entity extraction (bill of lading, PO, container, ports, dates), then a weighted, transparent risk score (0–100) plus template-based message generation using the extracted facts.</p>
+    <p><b>What it is not:</b> it does <i>not</i> call a cloud LLM and it does not pretend to. That is a design choice: a small importer should be able to paste a commercial message without sending it to a third-party server, and it works offline with zero cost. The roadmap (in the README) is to add an optional LLM layer for free-form reasoning — the scoring model is already structured so an LLM can be plugged in as a second opinion.</p>
+    <p><b>Who it is for:</b> small importers / e-commerce sellers and freight forwarders' own customers — the exact users behind 江西通途供应链 (Jiangxi Tongtu Supply Chain), a small Chinese supply-chain company. One missed container can cost more than a month's margin; a 30-second check beats a week of silence.</p>
+    <p class="muted">Built for SLAY HACKS 2026 by 白泽 (Bai Ze). Static HTML + CSS + vanilla JS. Open <code>index.html</code> in any browser — no build, no server, no install.</p>
+  </section>
+</div>
+<footer>FreightChaser AI · SLAY HACKS 2026 · Prototype — risk scores are a decision aid, not a guarantee. Verify critical shipments with your carrier.</footer>
+<script src="app.js"></script>
+</body>
+</html>
